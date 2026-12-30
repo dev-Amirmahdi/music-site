@@ -1,0 +1,135 @@
+.stage {
+  display: grid;
+  min-height: min(68vh, 42rem);
+  place-items: center;
+  padding: clamp(2.5rem, 8vw, 6rem) 1.25rem;
+  text-align: center;
+}
+
+.content {
+  display: flex;
+  width: min(100%, 42rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.signal::before,
+.signal::after {
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  opacity: 0.55;
+}
+
+.code {
+  position: relative;
+  isolation: isolate;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(7rem, 25vw, 13rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  direction: ltr;
+  user-select: none;
+}
+
+.codeLayer {
+  position: absolute;
+  inset: 0;
+  color: var(--color-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 180ms ease-out,
+    opacity 180ms ease-out;
+}
+
+.codeLayerAccent {
+  color: var(--color-accent);
+}
+
+.content:hover .codeLayerPrimary,
+.content:focus-within .codeLayerPrimary {
+  opacity: 0.62;
+  transform: translateX(3px);
+}
+
+.content:hover .codeLayerAccent,
+.content:focus-within .codeLayerAccent {
+  opacity: 0.45;
+  transform: translateX(-3px);
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.description {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.actions > :global(.theme-button) {
+  min-width: 10rem;
+  justify-content: center;
+}
+
+.actions > :global(.theme-button:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 36rem) {
+  .stage {
+    min-height: 60vh;
+    padding-inline: 1rem;
+  }
+
+  .content {
+    gap: 1.1rem;
+  }
+
+  .actions {
+    width: min(100%, 20rem);
+    flex-direction: column;
+  }
+
+  .actions > :global(.theme-button) {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codeLayer {
+    transition: none;
+  }
+}

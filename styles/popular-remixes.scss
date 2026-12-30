@@ -1,0 +1,288 @@
+.popular-remixes .popular-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+  direction: rtl;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  &__featured {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 1.4rem;
+    border: 1px solid var(--color-border-glass);
+    background: var(--color-surface);
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, #08090b15 20%, #08090be6 85%);
+      pointer-events: none;
+    }
+  }
+
+  &__cover {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &__badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: #08090bcc;
+    color: #fff;
+    font-size: 0.75rem;
+    i {
+      color: #ff5266;
+    }
+  }
+  &__feature-body {
+    position: absolute;
+    inset: auto 1.2rem 1.2rem;
+    color: #fff;
+    h3 {
+      margin: 0.8rem 0 0.4rem;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    p {
+      margin: 0 0 0.8rem;
+      font-size: 0.8rem;
+      color: #d4d4d8;
+    }
+    .music-purchase-status {
+      border-color: #ffffff30;
+      background: #08090b66;
+      color: inherit;
+    }
+  }
+  &__feature-actions {
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    gap: 0.6rem;
+    color: #d4d4d8;
+    font-size: 0.8rem;
+    > .popular-showcase__play {
+      width: 3rem;
+      height: 3rem;
+      border-color: #ff5266;
+      background: #ff3047;
+    }
+    .archive-waveform {
+      flex: 1;
+      color: #d4d4d8;
+    }
+  }
+  &__list {
+    display: grid;
+    grid-auto-rows: minmax(5.8rem, auto);
+    gap: 0.65rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 1.3rem 3.5rem minmax(0, 1fr) minmax(4rem, 0.65fr) auto;
+    grid-template-areas: 'rank cover identity waveform actions';
+    gap: 0.65rem;
+    align-items: center;
+    min-width: 0;
+    padding: 1rem 0.75rem;
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+    box-shadow: 0 4px 16px #0000000a;
+    transition: background-color 180ms ease;
+    &:hover,
+    &:focus-within {
+      background: color-mix(in srgb, var(--color-surface-elevated) 75%, transparent);
+    }
+    &.is-playing {
+      background: var(--color-interactive-active);
+    }
+    > .archive-waveform {
+      grid-area: waveform;
+    }
+  }
+  &__rank {
+    grid-area: rank;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    direction: ltr;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  &__thumbnail {
+    grid-area: cover;
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+  &__identity {
+    grid-area: identity;
+    min-width: 0;
+    h3 {
+      margin: 0 0 0.35rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--color-text-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    p {
+      margin: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--color-text-secondary);
+      font-size: 0.82rem;
+    }
+  }
+  &__meta-separator {
+    margin-inline: 0.25rem;
+  }
+  &__row-actions {
+    grid-area: actions;
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  &__play,
+  .track-card__action {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    color: var(--color-text-primary);
+    background: transparent;
+    font-size: 0.85rem;
+    cursor: pointer;
+    &:hover {
+      border-color: #ff5266;
+      background: #ff30471a;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    &[aria-pressed='true'] {
+      color: #ff5266;
+      border-color: #ff5266;
+    }
+  }
+  &__feature-body .popular-showcase__play {
+    color: #fff;
+  }
+  .track-card__purchase {
+    background: #ff30471a;
+    border-color: #ff304740;
+    color: #ff5266;
+  }
+  @media (max-width: 64rem) {
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    &__row {
+      grid-template-columns: 1.2rem 3rem minmax(0, 1fr) auto;
+      grid-template-areas:
+        'rank cover identity actions'
+        'rank cover waveform actions';
+      gap: 0.15rem 0.6rem;
+      padding-block: 0.6rem;
+    }
+    &__thumbnail {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+  @media (max-width: 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+    &__featured {
+      width: min(100%, 25rem);
+      justify-self: center;
+    }
+  }
+  @media (max-width: 30rem) {
+    &__identity {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.4rem;
+      h3 {
+        flex: 0 1 auto;
+        min-width: 0;
+        width: max-content;
+        max-width: 55%;
+        margin: 0;
+      }
+      p {
+        display: flex;
+        flex: 0 1 auto;
+        align-items: center;
+        gap: 0.2rem;
+        min-width: 0;
+        width: max-content;
+        max-width: 45%;
+      }
+    }
+    &__artist {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    &__meta-separator,
+    &__duration,
+    .music-purchase-status {
+      flex: 0 0 auto;
+    }
+    &__meta-separator {
+      margin-inline: 0;
+    }
+    &__row {
+      padding-inline: 0.5rem;
+      column-gap: 0.4rem;
+      grid-template-columns: 1rem 2.5rem minmax(0, 1fr) minmax(2.5rem, 0.65fr) auto;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        'rank cover identity identity identity'
+        'rank cover waveform waveform actions';
+    }
+    &__thumbnail {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    &__rank {
+      font-size: 0.9rem;
+    }
+    &__identity h3 {
+      font-size: 0.9rem;
+    }
+    &__identity p {
+      font-size: 0.75rem;
+    }
+  }
+}

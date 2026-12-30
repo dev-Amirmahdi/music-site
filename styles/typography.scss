@@ -1,0 +1,25 @@
+@each $weight in 100, 200, 300, 400, 500, 600, 700, 800, 900 {
+  @font-face {
+    font-family: 'Peyda';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/assets/fonts/peyda/peyda-#{$weight}.woff2') format('woff2');
+  }
+}
+
+@font-face {
+  font-family: 'Rokh';
+  font-style: normal;
+  font-weight: 50 900;
+  font-display: swap;
+  src: url('/assets/fonts/rokh/rokh-variable.woff2') format('woff2');
+}
+
+:root {
+  --font-body: 'Peyda', sans-serif;
+  --font-heading: 'Rokh', sans-serif;
+  --font-home-heading-compact: 0.9rem;
+  --font-contact-heading-mobile: 1.75rem;
+  --font-archive-title-mobile: 0.75rem;
+}

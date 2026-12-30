@@ -1,0 +1,37 @@
+html[data-theme-transition='active'] {
+  --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::view-transition-group(root) {
+    animation-timing-function: var(--expo-out);
+  }
+
+  &::view-transition-new(root) {
+    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="0" cy="0" r="18" fill="white" filter="url(%23blur)"/></svg>')
+      top left / 0 no-repeat;
+    mask-origin: content-box;
+    animation: theme-reveal-scale 1s var(--expo-out) both;
+    transform-origin: top left;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(root) {
+    animation: none;
+    transform-origin: top left;
+    mix-blend-mode: normal;
+    z-index: -1;
+  }
+}
+
+@keyframes theme-reveal-scale {
+  to {
+    mask-size: 350vmax;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-transition='active']::view-transition-group(root),
+  html[data-theme-transition='active']::view-transition-new(root),
+  html[data-theme-transition='active']::view-transition-old(root) {
+    animation: none;
+  }
+}

@@ -1,0 +1,108 @@
+.page {
+  padding: clamp(24px, 6vw, 72px) 0 80px;
+  display: grid;
+  place-items: center;
+}
+.card {
+  --result-color: var(--color-primary);
+  width: min(100%, 580px);
+  padding: clamp(24px, 5vw, 48px);
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--result-color) 10%, transparent),
+      transparent 65%
+    ),
+    var(--color-surface-elevated);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 10%);
+  h1 {
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+}
+.success {
+  --result-color: var(--color-feedback-success);
+}
+.failure {
+  --result-color: var(--color-primary);
+}
+.pending {
+  --result-color: var(--color-text-secondary);
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 32px;
+  span:first-child {
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  font-size: 32px;
+  color: var(--result-color);
+  background: color-mix(in srgb, var(--result-color) 12%, transparent);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--result-color) 4%, transparent);
+}
+.message {
+  color: var(--color-text-secondary);
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 0 0 24px;
+}
+.receipt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  text-align: start;
+  padding: 24px 0;
+  margin: 28px 0;
+  border-block: 1px dashed var(--color-border);
+  font-size: 14px;
+  dt {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+  dd {
+    text-align: end;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  a {
+    flex: 1 1 180px;
+  }
+}
+.wallet {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon i {
+    animation: none;
+  }
+}

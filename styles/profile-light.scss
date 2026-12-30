@@ -1,0 +1,573 @@
+/* Light-only profile palette. Dark profile styles remain defined in their original files. */
+[data-theme='light'] .migrated-profile {
+  color-scheme: light;
+  color: #242124;
+
+  .profile-dashboard__sidebar {
+    border-color: #ead8d8;
+    background:
+      radial-gradient(ellipse at 100% 0, #f9dfe466, transparent 52%),
+      linear-gradient(150deg, #fffdfd, #fff7f6 65%, #fffafa);
+    box-shadow: 0 16px 44px #64282a12;
+  }
+
+  .profile-sidebar__identity {
+    border-bottom-color: #eadcda;
+    strong {
+      color: #292426;
+    }
+    span:not(.profile-v1__avatar) {
+      color: #746b6c;
+    }
+  }
+
+  .profile-navigation__link {
+    color: #51494a;
+    &:hover {
+      color: #8e1830;
+    }
+    > i:first-child,
+    > i:last-child {
+      color: #756c6d;
+    }
+  }
+
+  .profile-navigation__link--active,
+  .profile-navigation__link--active:hover,
+  .profile-navigation__link--active > i:first-child,
+  .profile-navigation__link--active > i:last-child {
+    color: #b51f3b;
+  }
+
+  .profile-navigation__active-indicator {
+    border-color: #d84b60a8;
+    border-left-color: #df304d;
+    background: linear-gradient(90deg, #e63b501c, #ad23300b);
+    box-shadow: inset 0 0 1rem #e3374b0d;
+  }
+
+  .profile-sidebar__logout {
+    border-color: #e7d7d6;
+    background: #ffffffa6;
+    color: #504849;
+    &:hover {
+      border-color: #d98a94;
+      background: #fff1f1;
+      color: #8e1830;
+    }
+  }
+
+  .profile-dashboard__content {
+    border-color: #ead9d8;
+    background:
+      radial-gradient(ellipse at 100% 0, #f9e5e266, transparent 45%),
+      linear-gradient(145deg, #fffefd, #fff9f8 56%, #fff5f3);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 18px 55px #64282a10;
+    color: #282426;
+  }
+
+  .profile-dashboard__main .profile-info__header-icon {
+    border-color: #e7bfc3;
+    background: linear-gradient(135deg, #fbe5e8, #f5dadd);
+    color: #bd2942;
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+
+  .profile-dashboard__main .profile-form__title {
+    color: #292426;
+  }
+
+  .profile-dashboard__main--favorites .profile-dashboard__content {
+    border-color: #ead9d8;
+    background:
+      radial-gradient(ellipse at 100% 0, #f9e5e266, transparent 45%),
+      linear-gradient(145deg, #fffefd, #fff9f8 56%, #fff5f3);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 18px 55px #64282a10;
+    color: #282426;
+  }
+
+  .profile-favorites__heading {
+    border-bottom-color: #eadcda;
+
+    h2 {
+      color: #292426;
+
+      i {
+        border-color: #e7bfc3;
+        background: linear-gradient(135deg, #fbe5e8, #f5dadd);
+        color: #bd2942;
+        box-shadow: inset 0 1px 0 #ffffff;
+      }
+    }
+
+    p {
+      color: #716869;
+    }
+  }
+
+  .profile-favorites__count {
+    border-color: #e9c9cc;
+    background: #faeded;
+    color: #a82039;
+  }
+
+  .profile-favorites__status,
+  .profile-favorites__empty {
+    border-color: #ead9d8;
+    background: linear-gradient(145deg, #fffefd, #fff7f6);
+    color: #716869;
+  }
+
+  .profile-favorites__empty > span {
+    border-color: #e7bfc3;
+    background: linear-gradient(135deg, #fbe5e8, #f5dadd);
+    color: #bd2942;
+  }
+
+  .profile-favorites__empty h3 {
+    color: #292426;
+  }
+
+  .profile-info {
+    color-scheme: light;
+    color: #282426;
+
+    .profile-form__title,
+    .profile-info__group legend {
+      color: #292426;
+    }
+    .profile-form__description,
+    .profile-info__email {
+      color: #716869;
+    }
+    .profile-info__wave {
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+    }
+    .profile-v1__avatar-row {
+      border-color: #ebdddd;
+      background: linear-gradient(125deg, #fff, #fff7f5);
+      box-shadow: 0 5px 18px #63242a0a;
+    }
+    .profile-info__name strong {
+      color: #30282a;
+    }
+    .profile-info__email,
+    .profile-v1__avatar-row .profile-info__upload-hint,
+    .profile-v1__avatar-row .profile-info__filename {
+      color: #746b6c;
+    }
+    .profile-v1__avatar-row .profile-info__role {
+      border-color: #e8b9c0;
+      background: #fae8ea;
+      color: #98253b;
+    }
+    .profile-form__field label {
+      color: #51494a;
+    }
+    .profile-info__input > i {
+      color: #86797a;
+    }
+    .form-control {
+      border-color: #dfd1d0;
+      background: #ffffffd9;
+      color: #282426;
+      box-shadow: inset 0 1px 2px #4c20200a;
+      &::placeholder {
+        color: #948889;
+      }
+      &:focus:not(:disabled) {
+        border-color: #d45266;
+        background: #fff;
+        box-shadow: 0 0 0 3px #df304d18;
+      }
+      &:disabled {
+        border-color: #e7dedd;
+        background: #f7f2f1;
+        color: #817779;
+        opacity: 1;
+      }
+    }
+    .profile-v1__upload {
+      border-color: #e4d4d3;
+      background: linear-gradient(125deg, #fff, #fff5f3);
+      color: #a51e39;
+      &:hover {
+        border-color: #d98995;
+        background-color: #fff0f1;
+      }
+    }
+    .profile-v1__status {
+      background: #fff0dc;
+      color: #94600b;
+      &--active {
+        background: #e5f6ed;
+        color: #167044;
+      }
+    }
+    &.profile-password .profile-v1__form > .profile-v1__notice {
+      color: #554c4d;
+    }
+    .profile-v1__notice,
+    .auth-flow__policy {
+      border-color: #eadbd9;
+      background: linear-gradient(120deg, #fff, #fff7f5);
+      color: #554c4d;
+      > i {
+        color: #a72a40;
+      }
+      strong {
+        color: #332b2d;
+      }
+    }
+    .auth-flow__policy {
+      .auth-flow__policy-heading > span,
+      li {
+        color: #685e60;
+      }
+      li[data-met='true'] {
+        color: #167044;
+      }
+    }
+    .migration-password button {
+      color: #6a5d60;
+    }
+    .profile-form__submit {
+      color: #fff;
+    }
+  }
+
+  .orders-v1 {
+    color-scheme: light;
+    color: #302a2b;
+    --color-text-primary: #302a2b;
+    --color-text-secondary: #6e6465;
+    --color-border: #e7d9d8;
+    --color-surface: #fff;
+    --color-surface-subtle: #fff8f7;
+
+    .orders-v1__header h2 {
+      color: #302a2b;
+    }
+    .orders-v1__header p {
+      color: #716869;
+    }
+    .orders-v1__header > .theme-button {
+      border-color: #ead0d1;
+      background: #fff8f7;
+      color: #514748;
+      &:hover:not(:disabled) {
+        border-color: #d88b95;
+        background: #fff0f1;
+      }
+    }
+    .orders-v1__toolbar {
+      border-color: #eadbd9;
+      background: #ffffffb8;
+    }
+    .orders-v1__page-size {
+      color: #716869;
+    }
+    .orders-v1__card {
+      border-color: #e9dedd;
+      background: linear-gradient(110deg, #fff, #fff9f8);
+      box-shadow: 0 4px 15px #54202208;
+      &:hover,
+      &:focus-within {
+        border-color: #dc9da5;
+        box-shadow: 0 6px 18px #9d36400d;
+      }
+    }
+    .orders-v1__identity h3 {
+      color: #342d2f;
+      i {
+        color: #9a8587;
+      }
+    }
+    .orders-v1__meta time {
+      color: #6c6263;
+    }
+    .orders-v1__amount {
+      color: #302a2b;
+      small {
+        color: #74696a;
+      }
+    }
+    .orders-v1__badge {
+      border-color: #e3d9d9;
+      background: #faf6f5;
+      color: #62595a;
+      &--1,
+      &--pendingpayment {
+        border-color: #e8cf8c;
+        background: #fff7df;
+        color: #805b08;
+      }
+      &--2,
+      &--paid {
+        border-color: #a8d6ba;
+        background: #eaf7ef;
+        color: #17683e;
+      }
+      &--3,
+      &--cancelled {
+        border-color: #e4b7bc;
+        background: #fff0f1;
+        color: #a52b3d;
+      }
+      &--4,
+      &--refunded {
+        border-color: #c9bde4;
+        background: #f4f0fc;
+        color: #644d91;
+      }
+    }
+    .orders-v1__details-toggle,
+    .orders-v1__pagination .theme-button {
+      border-color: #e2d5d4;
+      background: #fff;
+      color: #51494a;
+      &:hover:not(:disabled),
+      &[aria-expanded='true'] {
+        border-color: #d58c96;
+        background: #fff1f1;
+        color: #96233a;
+      }
+    }
+    .orders-v1__details {
+      border-color: #eadedd;
+      background: #fffaf9;
+      color: #51494a;
+    }
+    .orders-v1__products li {
+      border-color: #eee2e0;
+      background: #fff;
+    }
+    .orders-v1__products strong {
+      color: #342d2f;
+    }
+    .orders-v1__empty {
+      color: #655b5c;
+      h3 {
+        color: #302a2b;
+      }
+    }
+  }
+
+  .wallet-v1 {
+    color-scheme: light;
+    color: #302a2b;
+    --color-text-primary: #302a2b;
+    --color-text-secondary: #6e6465;
+    --color-border: #e8d9d8;
+    --color-border-strong: #d9bfc0;
+    --color-surface: #fff;
+    --color-surface-subtle: #fff8f7;
+
+    .wallet-v1__heading h2 {
+      color: #302a2b;
+    }
+    .wallet-v1__heading p {
+      color: #716869;
+    }
+    .wallet-v1__heading > .theme-button--ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 2.5rem;
+      margin-top: 0.2rem;
+      padding: 0.5rem 1rem;
+      border-color: #e6d6d5;
+      border-radius: 0.75rem;
+      background: #ffffffc9;
+      color: #51494a;
+      font-size: 0.74rem;
+      &:hover:not(:disabled) {
+        border-color: #d98b95;
+        background: #fff0f1;
+      }
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    .wallet-v1__balance,
+    .wallet-v1__deposit,
+    .wallet-v1__history {
+      border-color: #e6d6d5;
+      background: linear-gradient(145deg, #fff, #fff8f7);
+      box-shadow: 0 6px 22px #5420220a;
+    }
+    .wallet-v1__balance {
+      border-color: #e1aeb4;
+      background:
+        radial-gradient(ellipse at 65% 0, #f8dfe2a3, transparent 65%),
+        linear-gradient(140deg, #fff, #fff5f4);
+      box-shadow:
+        inset -1px 0 0 #d9526266,
+        0 8px 24px #64282a0b;
+      h3 {
+        color: #6e6465;
+      }
+      > strong {
+        color: #2d2728;
+        small {
+          color: #766c6d;
+        }
+      }
+      > p {
+        color: #766c6d;
+      }
+    }
+    .wallet-v1__symbol {
+      border-color: #e3aeb4;
+      background: linear-gradient(135deg, #f9dfe2, #fff4f2);
+      box-shadow: inset 0 1px 0 #fff;
+      color: #bf3048;
+    }
+    .wallet-v1__metrics {
+      border-top-color: #eadcda;
+      > div {
+        border-color: #ecdddb;
+        background: linear-gradient(135deg, #fff, #fff7f6);
+      }
+      > div > span:last-child {
+        color: #6e6465;
+        strong {
+          color: #302a2b;
+        }
+      }
+    }
+    .wallet-v1__metric-icon,
+    .wallet-v1__history-icon {
+      border-color: #edc7cb;
+      background: linear-gradient(135deg, #fff0f0, #fbe5e5);
+      color: #b52a42;
+    }
+    .wallet-v1__deposit-heading {
+      h3 {
+        color: #302a2b;
+      }
+      p {
+        color: #716869;
+      }
+      > span {
+        border-color: #e4b7bc;
+        background: radial-gradient(circle, #fbe0e2, #fff5f4);
+        color: #c02b44;
+      }
+    }
+    .wallet-v1__amount-field {
+      border-color: #dfd1d0;
+      background: #fff;
+      color: #76696a;
+      &:focus-within {
+        border-color: #d45266;
+        box-shadow: 0 0 0 3px #df304d16;
+      }
+      .form-control {
+        background: transparent;
+        color: #302a2b;
+        &::placeholder {
+          color: #938687;
+        }
+      }
+    }
+    .wallet-v1__notice {
+      border-color: #e6b7bd;
+      background: #fff4f3;
+      color: #51494a;
+      p,
+      small {
+        color: #655b5c;
+      }
+    }
+    .wallet-v1__history {
+      border-color: #e3c4c5;
+      > header h3 {
+        color: #302a2b;
+      }
+      > header p {
+        color: #716869;
+      }
+    }
+    .wallet-v1__filters label {
+      color: #655b5c;
+    }
+    .wallet-v1__table {
+      border-color: #e6d9d8;
+      table {
+        background: #fff;
+        color: #494142;
+      }
+      th,
+      td {
+        border-bottom-color: #eee3e2;
+      }
+      thead th {
+        background: #f8efee;
+        color: #4d4344;
+      }
+      tbody tr:nth-child(even) {
+        background: #fffaf9;
+      }
+      time {
+        color: #51494a;
+      }
+      small {
+        color: #766c6d;
+      }
+      a {
+        color: #97223a;
+        &:hover {
+          color: #c12242;
+        }
+      }
+      .is-positive {
+        color: #167044;
+      }
+      .is-negative {
+        color: #bd233d;
+      }
+    }
+    .wallet-v1__recorded {
+      color: #51494a;
+      i {
+        border-color: #23834f;
+      }
+    }
+    .wallet-v1__empty {
+      color: #655b5c;
+      p {
+        color: #716869;
+      }
+    }
+    .wallet-v1__pagination {
+      color: #51494a;
+      .theme-button--ghost {
+        border-color: #e2d5d4;
+        background: #fff;
+        color: #51494a;
+      }
+    }
+    button:focus-visible,
+    .wallet-v1__table:focus-visible {
+      outline-color: #c92e49;
+    }
+  }
+}
+
+[data-theme='light'] .site-select--profile {
+  --select-surface: #fff;
+  --select-text: #302a2b;
+  --select-muted: #716869;
+  --select-border: #dfd1d0;
+  --select-accent: #b51f3b;
+  --select-active: #fae8ea;
+  color-scheme: light;
+}

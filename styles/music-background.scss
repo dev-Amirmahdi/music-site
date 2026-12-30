@@ -1,0 +1,57 @@
+// Concept 3: restrained crimson corner glows with a clear, dark center.
+// Keep the same sticky, viewport-sized layer while Three.js is disabled.
+.music-background__profile {
+  width: 100%;
+  height: 100%;
+  --music-profile-background:
+    radial-gradient(ellipse 65% 65% at -8% -8%, #681b2b9c 0%, #40131f59 35%, transparent 75%),
+    radial-gradient(ellipse 60% 65% at 108% 108%, #681b2b80 0%, #40131f47 38%, transparent 78%),
+    linear-gradient(145deg, #0d0c0e, #09090b 48%, #100c0f);
+  background: var(--music-profile-background);
+}
+
+[data-theme='light'] .music-background__profile {
+  --music-profile-background:
+    radial-gradient(ellipse 65% 65% at -8% -8%, #e4a4af52, transparent 75%),
+    radial-gradient(ellipse 60% 65% at 108% 108%, #e4a4af40, transparent 78%),
+    linear-gradient(145deg, #fffafa, #fffdfc 48%, #fff8f7);
+}
+
+// Extend the actual background over the hero edge and fade it in, avoiding
+// a separate overlay whose image/gradient could create another visible seam.
+.home__music-stage > .migrated-music-background:has(.music-background__profile) {
+  overflow: visible;
+  .music-background__profile {
+    position: relative;
+    background: none;
+    &::before {
+      // Temporary preview: restore clamp(10rem, 25vw, 22rem) to enable the Hero fade.
+      --hero-background-fade: 0px;
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--hero-background-fade)) 0 0;
+      background: var(--music-profile-background);
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #0000000a calc(var(--hero-background-fade) * 0.15),
+        #00000026 calc(var(--hero-background-fade) * 0.3),
+        #00000080 calc(var(--hero-background-fade) * 0.55),
+        #000000d9 calc(var(--hero-background-fade) * 0.8),
+        #000000f5 calc(var(--hero-background-fade) * 0.92),
+        #000 var(--hero-background-fade)
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #0000000a calc(var(--hero-background-fade) * 0.15),
+        #00000026 calc(var(--hero-background-fade) * 0.3),
+        #00000080 calc(var(--hero-background-fade) * 0.55),
+        #000000d9 calc(var(--hero-background-fade) * 0.8),
+        #000000f5 calc(var(--hero-background-fade) * 0.92),
+        #000 var(--hero-background-fade)
+      );
+      pointer-events: none;
+    }
+  }
+}
